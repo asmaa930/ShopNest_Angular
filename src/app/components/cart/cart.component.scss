@@ -1,0 +1,154 @@
+@use "../../../abstracts/" as *;
+
+.popup-cart {
+    @include position(fixed, $t: 0, $l: 0, $z: 100);
+    @include distance(100%, 100%);
+
+    backdrop-filter: blur(30px);
+    background: #ffffff7b;
+    overflow-y: scroll;
+
+    .container {
+        position: relative;
+
+        .back {
+            @include position($l: 15px, $t: 15px);
+            color: $firstColor;
+            cursor: pointer;
+            letter-spacing: 2px;
+
+            font: {
+                size: 20px;
+                weight: 700;
+            }
+
+            @include respond(350) {
+                font: {
+                    size: 16px;
+                }
+            }
+
+            @include respond(450) {
+                font: {
+                    size: 18px;
+                }
+            }
+        }
+
+        .box {
+            max-width: 600px;
+            margin: auto;
+
+            @include respond(450) {
+                max-width: 450px;
+            }
+
+            @include respond(650) {
+                max-width: 600px;
+            }
+
+            .title {
+                color: $firstColor;
+            }
+
+            .top-bar {
+                .totals {
+                    @include flex();
+
+                    p {
+                        background: $firstColor;
+                        color: #fff;
+                        padding: 8px 15px;
+
+                        &:nth-of-type(2) {
+                            flex-grow: 2;
+                        }
+                    }
+                }
+
+                .buttons {
+                    @include flex();
+
+                    button {
+                        @include respond(350) {
+                            width: 100%;
+                        }
+
+                        @include respond(650) {
+                            width: initial;
+                        }
+                    }
+                }
+            }
+
+
+            .products {
+                .empty-state {
+                    color: $firstColor;
+
+                    img {
+                        max-width: 85%;
+
+                        @include respond(350) {
+                            max-width: 250px;
+                        }
+
+                        @include respond(650) {
+                            max-width: 350px;
+                        }
+                    }
+
+                    h3 {
+                        @include respond(350) {
+                            font-size: 20px;
+                        }
+
+                        @include respond(650) {
+                            font-size: 28px;
+                        }
+                    }
+
+                    p {
+                        font-weight: 600;
+                        font-size: 18px;
+
+                        @include respond(350) {
+                            font-size: 16px;
+                        }
+
+                        @include respond(650) {
+                            font-size: 18px;
+                        }
+                    }
+
+                    button {
+                        background: #fff;
+                        border: 2px solid $firstColor;
+                        color: $firstColor;
+                        font-weight: 600;
+                        font-size: 18px;
+                        letter-spacing: 0.5px;
+                        box-shadow: $boxShadow;
+
+                        transition: 0.5s;
+
+                        &:hover {
+                            letter-spacing: 2px;
+                        }
+
+                        @include respond(350) {
+                            font-size: 16px;
+                        }
+
+                        @include respond(650) {
+                            font-size: 18px;
+                        }
+
+                    }
+
+
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,147 @@
+@use "../../../abstracts/" as *;
+.product {
+    background: #faf7ff;
+    box-shadow: $boxShadow;
+    border: 3px solid $firstColorAlpha;
+
+    position: relative;
+
+    .remove {
+        @include position($t: -10px, $r: -10px);
+        @include flex();
+        @include distance(35px, 35px);
+        color: #fff;
+
+        @include respond(350) {
+            @include distance(30px, 30px);
+            font-size: 14px;
+        }
+
+        @include respond(450) {
+            top: -12px;
+            right: -5px;
+        }
+
+        @include respond(650) {
+            top: -10px;
+            right: -10px;
+            @include distance(35px, 35px);
+        }
+    }
+
+    .wrapper {
+        @include respond(450) {
+            flex-direction: row;
+        }
+
+        .image {
+
+            @include respond(450) {
+                width: 25%;
+            }
+
+            img {
+                @include respond(350) {
+                    max-width: 40%;
+                }
+
+                @include respond(450) {
+                    max-width: 100%;
+                }
+            }
+        }
+
+        .details {
+
+            @include respond(450) {
+                width: 75%;
+            }
+
+            .name {
+                color: $firstColor;
+
+                @include respond(350) {
+                    font-size: 18px;
+                }
+
+                @include respond(650) {
+                    font-size: 24px;
+                }
+            }
+
+            .counter {
+
+                .decrease,
+                .increase {
+                    @include flex();
+                    @include distance(35px, 35px);
+                    background: $secondColor;
+                    border: 2px solid $firstColor;
+                    color: $firstColor;
+
+                    @include respond(350) {
+                        @include distance(25px, 25px);
+                        font-size: 12px;
+                    }
+
+                    @include respond(450) {
+                        @include distance(30px, 30px);
+                    }
+
+                    @include respond(650) {
+                        @include distance(35px, 35px);
+                    }
+                }
+
+                .value {
+                    font: {
+                        size: 18px;
+                        weight: 700;
+                    }
+
+                    color: $firstColor;
+
+                    @include respond(350) {
+                        font-size: 16px;
+                    }
+
+                    @include respond(650) {
+                        font-size: 18px;
+                    }
+                }
+            }
+
+            h6 {
+                span {
+                    font: {
+                        size: 18px;
+                        weight: bold;
+                    }
+
+                    @include respond(350) {
+                        font: {
+                            size: 16px;
+                            weight: bold;
+                        }
+                    }
+
+                    @include respond(650) {
+                        font: {
+                            size: 18px;
+                            weight: 700;
+                        }
+                    }
+                }
+
+                @include respond(350) {
+                    font-size: 15px;
+                }
+
+                @include respond(650) {
+                    font-size: 16px;
+                }
+            }
+        }
+    }
+
+}

@@ -1,0 +1,23 @@
+<div class="container">
+
+    <div class="nav py-3">
+        <a href="#"><h2 class="mb-0">ShopNest</h2></a>
+        <div class="cart rounded-circle" (click)="openCart()">
+            @if(cartService.totalItems()>0){
+                <span class="badge bg-danger rounded-pill"> {{cartService.totalItems()}} </span>
+            }
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+    </div>
+
+    <div class="content py-5">
+        <app-select-category></app-select-category>
+        <app-product-list></app-product-list>
+    </div>
+
+    @if(isCartOpen){
+        <app-cart [(isCartOpened)]="isCartOpen"></app-cart>
+    }
+
+
+</div>

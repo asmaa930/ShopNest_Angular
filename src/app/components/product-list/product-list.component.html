@@ -1,0 +1,9 @@
+<div class="products">
+    <div class="row row-gap-4">
+        @for (productItem of allProductsService.currentProducts(); track productItem.id) {
+        <div class="col-sm-6 col-lg-4 col-xl-3">
+            <app-product [product]="productItem"></app-product>
+        </div>
+        }
+    </div>
+</div>

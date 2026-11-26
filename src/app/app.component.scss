@@ -1,0 +1,32 @@
+@use "../abstracts/" as *;
+
+.nav {
+    @include flex($jc: space-between);
+
+    a {
+        text-decoration: none;
+
+        h2 {
+            color: $firstColor;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px #fff;
+        }
+    }
+
+    .cart {
+        background: $secondColor;
+        color: $firstColor;
+        border: 2px solid $firstColor;
+        box-shadow: $boxShadow;
+        @include distance(45px, 45px);
+        @include flex();
+        cursor: pointer;
+        position: relative;
+
+        .badge {
+            @include position($b: -0px, $l: -0px);
+            transform: translate(-30%, 30%);
+            min-width: 20px;
+        }
+    }
+}

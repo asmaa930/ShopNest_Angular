@@ -1,1 +1,61 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Importing Bootstrap SCSS file. */
+@use 'bootstrap/scss/bootstrap';
+@use '@fortawesome/fontawesome-free/css/all.min.css';
+
+@use "./abstracts/" as *;
+
+
+::selection {
+    background: $secondColor;
+    color: $firstColor;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: $secondColor;
+}
+
+::-webkit-scrollbar-thumb {
+    background: $firstColor;
+    border-radius: 10px;
+}
+
+
+body {
+    background:
+        linear-gradient(135deg, #c9caff 0%, #efeaff 35%, #f7f4ff 60%, #dcc6ff 100%) no-repeat center/cover;
+
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+// -------------------------
+
+.scale-up {
+    animation: scale-up 0.3s ease-out;
+}
+
+// ------------
+.fade-in {
+    animation: fade-in 0.3s ease-out;
+}
+
+.fade-out {
+    animation: fade-out 0.3s ease-out;
+}
+
+// ------------
+.fade-in-2 {
+    animation: fade-in-2 0.3s linear;
+    transform-origin: bottom;
+}
+
+.fade-out-2 {
+    animation: fade-out-2 0.3s linear ;
+    transform-origin: top;
+}

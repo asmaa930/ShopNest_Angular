@@ -1,0 +1,10 @@
+<div class="categories mb-5">
+    <ul class="list-unstyled gap-2 gap-sm-3 mb-0">
+        @for (category of categoriesName; track category) {
+        <li class="py-1 px-2 px-sm-3 rounded-pill" [class.active]="activeCategory() == category"
+            (click)="selectCategory(category)">
+            {{ category }}
+        </li>
+        }
+    </ul>
+</div>

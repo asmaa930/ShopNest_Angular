@@ -1,0 +1,29 @@
+@use "../../../abstracts/" as *;
+
+.categories {
+    ul {
+        @include flex();
+
+        li {
+            color: $firstColor;
+            border: 2px solid $firstColorAlpha;
+            font-weight: 700;
+            cursor: pointer;
+
+            transition-duration: 0.2s;
+
+            &.active {
+                background: #fff;
+                box-shadow: $boxShadow;
+            }
+
+            @include respond(350) {
+                font-size: 14px;
+            }
+
+            @include respond(650) {
+                font-size: 16px;
+            }
+        }
+    }
+}

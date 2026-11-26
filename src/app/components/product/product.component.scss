@@ -1,0 +1,179 @@
+@use "../../../abstracts/" as *;
+
+.item {
+    position: relative;
+    overflow: hidden;
+
+    box-shadow: $boxShadow;
+    border: 5px solid #fff;
+    // background: #F5F0FF;
+
+    @include respond(350) {
+        max-width: 280px;
+        margin: auto;
+    }
+
+    .badge {
+        @include position($t: 10px, $l: 10px, $z: 5)
+    }
+
+    .image {
+        position: relative;
+        overflow: hidden;
+
+        aspect-ratio: 1 / 1;
+        //* aspect-ratio → Defines the proportional relationship between an element's width and height.
+        //* It helps reserve space with a specific ratio, preventing layout shifts when the content changes.
+        //* It does NOT set a fixed width or height; it uses the available dimension to calculate the other.
+
+        @include respond(350) {
+            max-width: 180px;
+            margin: auto;
+        }
+
+        @include respond(850) {
+            max-width: 220px;
+        }
+
+        img {
+            @include position($t: 0px, $l: 0px);
+            transform: scale(0.8);
+            filter: drop-shadow(5px 10px 5px #00000075);
+        }
+    }
+
+    .details {
+        background: $secondColor;
+        box-shadow: $boxShadow;
+
+        .name {
+            color: $firstColor;
+
+            @include respond(650) {
+                font-size: 18px
+            }
+
+            @include respond(850) {
+                font-size: 20px
+            }
+        }
+
+        .price {
+            background: #fff;
+            color: $firstColor;
+            box-shadow: $boxShadow;
+
+            @include respond(650) {
+                font-size: 14px
+            }
+
+            @include respond(850) {
+                font-size: 16px
+            }
+
+            @include respond(1250) {
+                font-size: 14px
+            }
+        }
+
+        .description {
+            @include respond(650) {
+                font-size: 14px
+            }
+
+            @include respond(850) {
+                font-size: 16px
+            }
+
+            @include respond(1250) {
+                font-size: 14px
+            }
+        }
+
+        .controls {
+            @include flex();
+
+            gap: 10px;
+
+            &>span {
+                color: $firstColor;
+            }
+
+            button {
+
+                &.toggle {
+                    position: relative;
+                    overflow: hidden;
+                    background: $firstColor;
+                    color: #fff;
+                    @include flex();
+                    font-weight: 600;
+
+                    min-height: 40px;
+                    height: 100%;
+                    line-height: initial;
+
+                    @include respond(650) {
+                        font-size: 15px
+                    }
+
+                    @include respond(850) {
+                        font-size: 16px
+                    }
+
+                    img {
+                        width: 30px;
+
+                        @include respond(650) {
+                            width: 25px;
+                        }
+
+                        @include respond(850) {
+                            width: 30px;
+                        }
+                    }
+
+                    .layout {
+
+                        @include position($t: -100%, $l: -120%);
+                        @include distance(150%, 80px);
+
+                        transform: rotate(-50deg);
+                        background: linear-gradient(transparent, rgba(255, 255, 255, 0.4), transparent);
+                        transition: 0.5s;
+                    }
+
+                    &:hover {
+                        .layout {
+                            top: 50%;
+                            left: 100%;
+                        }
+                    }
+                }
+
+                &.decrease,
+                &.increase {
+
+                    background: $firstColor;
+                    @include flex();
+
+                    @include distance(25px, 25px);
+                    aspect-ratio: 1/1;
+
+                    img {
+                        width: 18px;
+                    }
+                }
+            }
+
+            .quantity {
+                font: {
+                    size: 18px;
+                    weight: 700;
+                }
+            }
+
+        }
+
+    }
+}

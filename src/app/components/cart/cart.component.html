@@ -1,0 +1,46 @@
+<div class="popup-cart"  [animate.enter]="'fade-in-2'" [animate.leave]="'fade-out-2'">
+    <div class="container py-5">
+
+        <div class="back" (click)="closeCart()"><i class="fa-solid fa-angles-left"></i> <span>Back</span></div>
+
+        <div class="box">
+            <div class="title text-center mb-5">
+                <h2>Shopping Cart</h2>
+            </div>
+
+            @if(cartService.cartProducts().length){
+
+                <div class="top-bar mb-4 d-flex flex-column flex-sm-row row-gap-3 align-items-sm-center  justify-content-between">
+                    <div class="totals gap-2 text-center">
+                        <p class="mb-0 rounded-pill"><span class="fw-bold"> {{cartService.totalItems()}}  </span> <i
+                                class="fa-solid fa-cart-shopping"></i></p>
+                        <p class="mb-0 rounded-pill">Total : <span class="fw-bold"> {{cartService.totalPrice() | currency}} </span></p>
+                    </div>
+                    <div class="buttons  gap-2">
+                        <button class="btn btn-outline-danger" (click)="cartService.clearCart()">Clear Cart <i class="fa-solid fa-trash"></i></button>
+                        <button class="btn btn-success">Checkout <i class="fa-solid fa-credit-card"></i></button>
+                    </div>
+                </div>
+            }
+
+            <!--! _______________________________ Products _______________________________ -->
+
+            <div class="products d-flex flex-column row-gap-3">
+                @for (item of cartService.cartProducts(); track item.id) {
+                    <app-cart-product [cartProduct]="item"></app-cart-product>
+                }@empty {
+                    <div class="empty-state text-center">
+                        <img src="assets/empty_cart.png" class="img-fluid mb-4" alt="Empty cart"  [animate.enter]="'fade-in-2'">
+                        <h3 class="mb-3">Ohhh... Your cart is empty</h3>
+                        <p class="mb-3">Go find the product you like</p>
+
+                        <button class="btn px-3 py-2 rounded-3" (click)="closeCart()">
+                            <i class="fa-solid fa-cart-plus"></i> Return Shopping
+                        </button>
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
