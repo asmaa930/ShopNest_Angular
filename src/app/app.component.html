@@ -16,7 +16,7 @@
     </div>
 
     @if(isCartOpen){
-        <app-cart [(isCartOpened)]="isCartOpen"></app-cart>
+        <app-cart [(isCartOpened)]="isCartOpen" animate.enter="fade-in-2" animate.leave="fade-out-2"></app-cart>
     }
 
 

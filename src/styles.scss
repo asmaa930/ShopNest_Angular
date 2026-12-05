@@ -27,8 +27,7 @@
 
 
 body {
-    background:
-        linear-gradient(135deg, #c9caff 0%, #efeaff 35%, #f7f4ff 60%, #dcc6ff 100%) no-repeat center/cover;
+    background: linear-gradient(135deg, #c9caff 0%, #efeaff 35%, #f7f4ff 60%, #dcc6ff 100%) no-repeat center/cover;
 
     min-height: 100vh;
     overflow-x: hidden;
@@ -56,6 +55,6 @@ body {
 }
 
 .fade-out-2 {
-    animation: fade-out-2 0.3s linear ;
-    transform-origin: top;
+    animation: fade-out-2 0.3s linear;
+    transform-origin: bottom;
 }

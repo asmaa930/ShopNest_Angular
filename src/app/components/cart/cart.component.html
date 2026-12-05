@@ -1,4 +1,4 @@
-<div class="popup-cart"  [animate.enter]="'fade-in-2'" [animate.leave]="'fade-out-2'">
+<div class="popup-cart">
     <div class="container py-5">
 
         <div class="back" (click)="closeCart()"><i class="fa-solid fa-angles-left"></i> <span>Back</span></div>
@@ -27,10 +27,10 @@
 
             <div class="products d-flex flex-column row-gap-3">
                 @for (item of cartService.cartProducts(); track item.id) {
-                    <app-cart-product [cartProduct]="item"></app-cart-product>
+                    <app-cart-product [cartProduct]="item" animate.enter="fade-in-2" animate.leave="fade-out-2"></app-cart-product>
                 }@empty {
                     <div class="empty-state text-center">
-                        <img src="assets/empty_cart.png" class="img-fluid mb-4" alt="Empty cart"  [animate.enter]="'fade-in-2'">
+                        <img src="assets/empty_cart.png" class="img-fluid mb-4" alt="Empty cart" animate.enter="fade-in-2">
                         <h3 class="mb-3">Ohhh... Your cart is empty</h3>
                         <p class="mb-3">Go find the product you like</p>
 

@@ -40,7 +40,7 @@
 @keyframes fade-in-2 {
     from {
         opacity: 0;
-        transform: scale(0.5);
+        transform: scale(0);
     }
 
     to {
@@ -58,6 +58,9 @@
 
     to {
         opacity: 0;
-        transform: scale(0.5);
+        transform: scale(0);
     }
 }
+
+
+

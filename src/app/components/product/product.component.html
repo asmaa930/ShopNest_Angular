@@ -6,10 +6,10 @@
 
     <div class="image text-center">
         @if(isHover){
-        <img src="assets/{{product().img[1]}}" [animate.enter]="'fade-in'" [animate.leave]="'fade-out'"
+        <img src="assets/{{product().img[1]}}" animate.enter="fade-in" animate.leave="fade-out"
             class="img-fluid" alt="{{product().name}}">
         }@else {
-        <img src="assets/{{product().img[0]}}" [animate.enter]="'fade-in'" [animate.leave]="'fade-out'"
+        <img src="assets/{{product().img[0]}}" animate.enter="fade-in" animate.leave="fade-out"
             class="img-fluid" alt="{{product().name}}">
         }
     </div>
@@ -38,14 +38,14 @@
             </button>
 
             @if(productQuantity()){
-                <button [animate.enter]="'scale-up'" class="decrease p-0 btn border-light rounded-circle rounded-circle"
+                <button animate.enter="scale-up" class="decrease p-0 btn border-light rounded-circle rounded-circle"
                     (click)="cartService.subtractCartProduct(product().id)">
                     <img src="assets/minus-white.gif" class="img-fluid" alt="decrease icon">
                 </button>
 
-                <span [animate.enter]="'scale-up'" class="quantity"> {{productQuantity()}} </span>
+                <span animate.enter="scale-up" class="quantity"> {{productQuantity()}} </span>
 
-                <button [animate.enter]="'scale-up'" class="increase p-0 btn border-light rounded-circle rounded-circle"
+                <button animate.enter="scale-up" class="increase p-0 btn border-light rounded-circle rounded-circle"
                     (click)="cartService.addCartProduct(product())">
                     <img src="assets/plus-white.gif" class="img-fluid" alt="increase icon">
                 </button>

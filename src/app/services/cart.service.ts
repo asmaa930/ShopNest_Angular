@@ -86,6 +86,7 @@ export class CartService {
     public removeCartProduct(productId: number) {
         this.cartProducts.update((val) => val.filter((item) => item.id != productId));
     }
+    
     //! ________________________
 
     public clearCart() {

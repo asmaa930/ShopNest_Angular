@@ -12,20 +12,32 @@ import { CartService } from './services/cart.service';
 })
 export class AppComponent {
 
-    public cartService = inject(CartService);
+    //! ________________________ Properties ________________________
 
+    public cartService = inject(CartService);
     public isCartOpen = false;
 
-    // inject(DOCUMENT)
-    // private document = inject(DOCUMENT);
+    /*
+    * DOCUMENT Injection Token:
+
+    * Use inject(DOCUMENT) instead of the global document object
+    * to support different rendering strategies (CSR / SSR / SSG)
+
+    * - Angular provides the appropriate Document for each environment:
+    *   Browser: The browser's DOM Document.
+    *   SSR: A Document created using Domino.
+    */
+
+    private document = inject(DOCUMENT);
+
+    //! ________________________ Methods ________________________
 
     public openCart() {
         this.isCartOpen = true;
-
-        document.body.setAttribute('style', 'overflow:hidden');
+        this.document.body.setAttribute('style', 'overflow:hidden');
 
         // or
-        // this.document.body.setAttribute('style', 'overflow:hidden');
+        // document.body.setAttribute('style', 'overflow:hidden');
     }
 
 }

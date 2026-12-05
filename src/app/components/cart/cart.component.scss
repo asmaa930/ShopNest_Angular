@@ -1,9 +1,16 @@
 @use "../../../abstracts/" as *;
 
-.popup-cart {
+:host {
     @include position(fixed, $t: 0, $l: 0, $z: 100);
     @include distance(100%, 100%);
+}
 
+.popup-cart {
+
+    // @include position(fixed, $t: 0, $l: 0, $z: 100);
+    // @include distance(100%, 100%);
+
+    height: 100%;
     backdrop-filter: blur(30px);
     background: #ffffff7b;
     overflow-y: scroll;
